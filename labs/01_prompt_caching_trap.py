@@ -2,7 +2,8 @@
 
 Demonstrates how placing dynamic variables (timestamps, request IDs, RAG snippets)
 at the top of a system/developer prompt silently drops cache hits to 0%, and how
-moving static instructions + tool schemas to the front recovers 75%+ cached tokens.
+moving static instructions + deterministic tool schemas to the front recovers 75%+
+cached tokens even when user query lengths vary across requests.
 """
 
 from __future__ import annotations
@@ -26,6 +27,8 @@ STATIC_POLICY = " ".join(
     * 45
 )
 
+# Note: Real OpenAI APIs pass `tools` as a structured parameter serialized at the front
+# of the prompt prefix; keeping tool schemas deterministic is required to preserve cache hits.
 TOOL_SCHEMAS = json.dumps(
     [
         {
@@ -46,6 +49,14 @@ TOOL_SCHEMAS = json.dumps(
     * 6
 )
 
+VARIABLE_QUERIES = [
+    "Check order 901.",
+    "Check order 902 and verify whether expedited shipping arrived before the SLA cutoff.",
+    "Status of order 903?",
+    "Check order 904, compare its invoice line items, and flag any duplicate shipping charges for review.",
+    "Order 905 status and carrier tracking number please.",
+]
+
 
 def run() -> dict[str, Any]:
     """Compare broken (dynamic-first) vs. fixed (static-prefix-first) caching over 5 requests."""
@@ -60,8 +71,8 @@ def run() -> dict[str, Any]:
     fixed_cached = 0
     fixed_input = 0
 
-    for i in range(5):
-        dynamic_ctx = f"request_id=req_{i} timestamp=2026-12-12T10:0{i}:00Z user_id=usr_{100 + i} query=Check order {900 + i}"
+    for i, user_query in enumerate(VARIABLE_QUERIES):
+        dynamic_ctx = f"request_id=req_{i} timestamp=2026-12-12T10:0{i}:00Z user_id=usr_{100 + i} query={user_query}"
 
         # BROKEN: dynamic metadata at the top busts every 128-token prefix block
         broken_prompt = f"{dynamic_ctx}\n\n{STATIC_POLICY}\n\nTOOLS:\n{TOOL_SCHEMAS}"
@@ -70,7 +81,7 @@ def run() -> dict[str, Any]:
         broken_cached += b_res["cached_tokens"]
         broken_input += b_res["input_tokens"]
 
-        # FIXED: static policy + tool schemas first; dynamic query appended last
+        # FIXED: static policy + tool schemas first; variable-length dynamic query appended last
         fixed_prompt = f"{STATIC_POLICY}\n\nTOOLS:\n{TOOL_SCHEMAS}\n\n{dynamic_ctx}"
         f_res = fixed_sim.call(fixed_prompt)
         fixed_cost += f_res["cost_usd"]

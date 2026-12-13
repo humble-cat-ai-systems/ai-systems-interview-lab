@@ -5,7 +5,12 @@ from __future__ import annotations
 
 import importlib
 import sys
+from pathlib import Path
 from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 LAB_MODULES = [
     ("1", "labs.01_prompt_caching_trap"),
@@ -17,10 +22,21 @@ LAB_MODULES = [
 ]
 
 
+def _format_kv(data: dict[str, Any]) -> str:
+    parts = []
+    for k, v in data.items():
+        if isinstance(v, dict):
+            nested = ", ".join(f"{nk}={nv}" for nk, nv in v.items())
+            parts.append(f"{k}=({nested})")
+        else:
+            parts.append(f"{k}={v}")
+    return " | ".join(parts)
+
+
 def _print_result(res: dict[str, Any]) -> None:
     print(f"\n=== {res['lab']} :: {res['title']} ===")
-    print(f"  BROKEN -> {res['broken']}")
-    print(f"  FIXED  -> {res['fixed']}")
+    print(f"  [BROKEN] {_format_kv(res['broken'])}")
+    print(f"  [FIXED ] {_format_kv(res['fixed'])}")
 
 
 def main(argv: list[str]) -> int:
