@@ -55,6 +55,35 @@ python3 -m unittest discover -s tests -v
 
 ---
 
+## 30-Question Interview Self-Check
+
+Want to audit your readiness beyond the 6 labs? See **[INTERVIEW_CHECKLIST.md](INTERVIEW_CHECKLIST.md)** for 30 Staff-level AI Systems questions across API/Agents, Inference/KV-Cache, Distributed Training, and RAG/Evals (with 1-line interviewer probes).
+
+---
+
+## Repo Layout
+
+```text
+ai-systems-interview-lab/
+├── README.md
+├── INTERVIEW_CHECKLIST.md      # 30-question Staff AI Systems self-check across 4 tracks
+├── AI_INTERVIEWER_AGENT.md     # Prompt & rubric for Claude Code / Cursor / Antigravity
+├── run_lab.py                  # Zero-dependency CLI runner (all labs or 1..6)
+├── labs/
+│   ├── mock_llm.py             # Token counter, 128-tok prefix cache & org ledger sim
+│   ├── 01_prompt_caching_trap.py
+│   ├── 02_429_retry_storm.py
+│   ├── 03_bounded_tool_loop.py
+│   ├── 04_preflight_token_budget.py
+│   ├── 05_stream_drop_and_truncation.py
+│   └── 06_concurrent_budget_reservation.py
+├── tests/
+│   └── test_labs.py            # Unittest suite for all 6 broken vs. fixed behaviors
+└── LICENSE
+```
+
+---
+
 ## Learn With Your AI Coding Agent
 
 Prefer interactive practice? Open this repo in **Claude Code**, **Cursor**, **Antigravity**, or **Codex** and paste:
