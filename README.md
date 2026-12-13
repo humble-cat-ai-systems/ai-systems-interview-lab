@@ -55,13 +55,14 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## 30-Question Interview Self-Check
+## 50-Question Interview Self-Check
 
-Want to audit your readiness beyond the 6 labs? See **[interview-questions/](interview-questions/README.md)** for 30 Staff-level AI Systems questions split across 4 tracks:
-- `interview-questions/01-llm-api-and-agents.md`
-- `interview-questions/02-inference-and-kv-cache.md`
-- `interview-questions/03-distributed-training-and-hf.md`
-- `interview-questions/04-rag-evals-and-system-design.md`
+Want to audit your readiness beyond the 6 labs? See **[interview-questions/](interview-questions/README.md)** for 50 Staff/MLE-bar questions split across 5 tracks:
+- `interview-questions/01-llm-api-and-agents.md` (8 questions)
+- `interview-questions/02-inference-and-kv-cache.md` (8 questions)
+- `interview-questions/03-distributed-training-and-hf.md` (7 questions)
+- `interview-questions/04-rag-evals-and-system-design.md` (7 questions)
+- `interview-questions/05-canonical-ml-fundamentals.md` (20 questions)
 
 ---
 
@@ -80,12 +81,13 @@ ai-systems-interview-lab/
 │   ├── 04_preflight_token_budget.py
 │   ├── 05_stream_drop_and_truncation.py
 │   └── 06_concurrent_budget_reservation.py
-├── interview-questions/                 # 30-question self-check peer directory
+├── interview-questions/                 # 50-question self-check peer directory (5 tracks)
 │   ├── README.md
 │   ├── 01-llm-api-and-agents.md
 │   ├── 02-inference-and-kv-cache.md
 │   ├── 03-distributed-training-and-hf.md
-│   └── 04-rag-evals-and-system-design.md
+│   ├── 04-rag-evals-and-system-design.md
+│   └── 05-canonical-ml-fundamentals.md
 ├── tests/
 │   └── test_labs.py
 └── LICENSE

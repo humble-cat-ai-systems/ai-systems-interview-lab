@@ -37,4 +37,4 @@ Paste this prompt into your coding agent:
 
 ## Additional Drill Material
 
-Once the candidate finishes the 6 runnable labs in `labs/`, use the 30-question self-check in `interview-questions/` (`01-llm-api-and-agents.md`, `02-inference-and-kv-cache.md`, `03-distributed-training-and-hf.md`, `04-rag-evals-and-system-design.md`) to probe any remaining weak spots.
+Once the candidate finishes the 6 runnable labs in `labs/`, use the 50-question self-check in `interview-questions/` (`01-llm-api-and-agents.md`, `02-inference-and-kv-cache.md`, `03-distributed-training-and-hf.md`, `04-rag-evals-and-system-design.md`, and `05-canonical-ml-fundamentals.md`) to probe any remaining weak spots.
