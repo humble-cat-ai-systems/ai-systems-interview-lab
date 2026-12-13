@@ -57,7 +57,11 @@ python3 -m unittest discover -s tests -v
 
 ## 30-Question Interview Self-Check
 
-Want to audit your readiness beyond the 6 labs? See **[INTERVIEW_CHECKLIST.md](INTERVIEW_CHECKLIST.md)** for 30 Staff-level AI Systems questions across API/Agents, Inference/KV-Cache, Distributed Training, and RAG/Evals (with 1-line interviewer probes).
+Want to audit your readiness beyond the 6 labs? See **[interview-questions/](interview-questions/README.md)** for 30 Staff-level AI Systems questions split across 4 tracks:
+- `interview-questions/01-llm-api-and-agents.md`
+- `interview-questions/02-inference-and-kv-cache.md`
+- `interview-questions/03-distributed-training-and-hf.md`
+- `interview-questions/04-rag-evals-and-system-design.md`
 
 ---
 
@@ -66,19 +70,24 @@ Want to audit your readiness beyond the 6 labs? See **[INTERVIEW_CHECKLIST.md](I
 ```text
 ai-systems-interview-lab/
 ├── README.md
-├── INTERVIEW_CHECKLIST.md      # 30-question Staff AI Systems self-check across 4 tracks
-├── AI_INTERVIEWER_AGENT.md     # Prompt & rubric for Claude Code / Cursor / Antigravity
-├── run_lab.py                  # Zero-dependency CLI runner (all labs or 1..6)
-├── labs/
-│   ├── mock_llm.py             # Token counter, 128-tok prefix cache & org ledger sim
+├── AI_INTERVIEWER_AGENT.md              # Prompt & rubric for Claude Code / Cursor / Antigravity
+├── run_lab.py                           # Zero-dependency CLI runner (all labs or 1..6)
+├── labs/                                # 6 runnable BROKEN vs. FIXED production failure modes
+│   ├── mock_llm.py
 │   ├── 01_prompt_caching_trap.py
 │   ├── 02_429_retry_storm.py
 │   ├── 03_bounded_tool_loop.py
 │   ├── 04_preflight_token_budget.py
 │   ├── 05_stream_drop_and_truncation.py
 │   └── 06_concurrent_budget_reservation.py
+├── interview-questions/                 # 30-question self-check peer directory
+│   ├── README.md
+│   ├── 01-llm-api-and-agents.md
+│   ├── 02-inference-and-kv-cache.md
+│   ├── 03-distributed-training-and-hf.md
+│   └── 04-rag-evals-and-system-design.md
 ├── tests/
-│   └── test_labs.py            # Unittest suite for all 6 broken vs. fixed behaviors
+│   └── test_labs.py
 └── LICENSE
 ```
 
@@ -94,12 +103,7 @@ Your coding agent will act as a Staff AI Systems Interviewer—hiding the fixes 
 
 ---
 
-## Further Reading & Tools
-
-- **Full 21-Question OpenAI API Coding & System Design Guide (with architecture diagrams & Python patterns):**
-  https://www.educatum.com/interview-questions/openai-api/
-- **Free LLM VRAM, KV-Cache & Decode Roofline Calculator (NVIDIA, AMD & Apple Silicon):**
-  https://www.educatum.com/tools/llm-vram-calculator/
+If you want longer written breakdowns or an interactive VRAM calculator, I keep my extended notes at [educatum.com](https://www.educatum.com).
 
 ---
 

@@ -35,9 +35,6 @@ Paste this prompt into your coding agent:
 
 ---
 
-## Extended Study Resources
+## Additional Drill Material
 
-- **Full 21-Question OpenAI API Coding & System Design Guide (with architecture diagrams & Python patterns):**
-  https://www.educatum.com/interview-questions/openai-api/
-- **Free LLM VRAM, KV-Cache & Decode Roofline Calculator:**
-  https://www.educatum.com/tools/llm-vram-calculator/
+Once the candidate finishes the 6 runnable labs in `labs/`, use the 30-question self-check in `interview-questions/` (`01-llm-api-and-agents.md`, `02-inference-and-kv-cache.md`, `03-distributed-training-and-hf.md`, `04-rag-evals-and-system-design.md`) to probe any remaining weak spots.
