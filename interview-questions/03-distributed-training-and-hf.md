@@ -14,3 +14,7 @@
   *Interviewer signal:* Packing 8×4-bit weights into `int32` (or 2× into `uint8`) shrinks stored tensor element counts by `2×–8×`, underreporting true parameter counts if read naively.
 - [ ] **23. Compare SFT, DPO, and GRPO/PPO — when does each break in post-training?**
   *Interviewer signal:* SFT struggles with preference margins/negatives; DPO is sensitive to out-of-distribution drift (`beta` tuning, no online reward); GRPO/PPO need verifiable rewards or a calibrated reward model to prevent reward hacking.
+
+---
+
+*Extended notes: [Hugging Face & Distributed Training Guide](https://www.educatum.com/interview-questions/by-company/hugging-face/).*

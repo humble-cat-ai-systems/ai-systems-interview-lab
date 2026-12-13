@@ -40,3 +40,7 @@
   *Interviewer signal:* High train + high val error = underfitting; low train + high val error = overfitting; great offline val + poor online production metrics = train/serve feature skew, leakage, or distribution shift.
 - [ ] **50. Why do tree ensembles struggle with extrapolation outside the training range compared to linear or neural models?**
   *Interviewer signal:* Decision trees partition space into axis-aligned step functions bounded by training leaf means, so predictions flatten at the min/max seen target values when input features trend beyond the training domain.
+
+---
+
+*Extended notes: [Machine Learning Fundamentals Bank](https://www.educatum.com/interview-questions/machine-learning/).*

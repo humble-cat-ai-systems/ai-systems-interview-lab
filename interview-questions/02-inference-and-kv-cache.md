@@ -16,3 +16,7 @@
   *Interviewer signal:* Eliminates internal/external KV-cache fragmentation via fixed-size non-contiguous KV blocks and a block table, raising effective batch concurrency and enabling prefix sharing.
 - [ ] **16. When does speculative decoding stop helping (or even hurt) throughput?**
   *Interviewer signal:* Great when memory-bandwidth bound with high draft acceptance rate; loses speedup at high batch sizes (compute-bound) or when target verification cost outweighs draft savings.
+
+---
+
+*Interactive sizing tool and extended notes: [LLM VRAM & Roofline Calculator](https://www.educatum.com/tools/llm-vram-calculator/) · [LLM & GenAI Interview Notes](https://www.educatum.com/interview-questions/llm-genai/).*

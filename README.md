@@ -105,7 +105,7 @@ Your coding agent will act as a Staff AI Systems Interviewer—hiding the fixes 
 
 ---
 
-If you want longer written breakdowns or an interactive VRAM calculator, I keep my extended notes at [educatum.com](https://www.educatum.com).
+For longer written breakdowns or an interactive sizing tool, see the [extended interview notes](https://www.educatum.com/interview-questions/) and [LLM VRAM & Roofline calculator](https://www.educatum.com/tools/llm-vram-calculator/).
 
 ---
 

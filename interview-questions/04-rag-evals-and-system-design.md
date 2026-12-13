@@ -14,3 +14,7 @@
   *Interviewer signal:* Evals, backfills, and document enrichment that tolerate a 24h SLA get a flat 50% discount and stay completely isolated from real-time RPM/TPM rate limits.
 - [ ] **30. How do you design multi-region LLM failover without breaking prompt caching or compliance?**
   *Interviewer signal:* Route sticky tenant traffic to a primary region/provider to keep prefix caches warm, and fail over on `insufficient_quota` or sustained `5xx` to a secondary billing org or provider with compatible schemas.
+
+---
+
+*Extended notes: [Engineering AI Agents Notes](https://www.educatum.com/learn/engineering-ai-agents/) · [Top AI Companies Guides](https://www.educatum.com/interview-questions/top-ai-companies/).*

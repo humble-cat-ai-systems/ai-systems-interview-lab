@@ -16,3 +16,7 @@
   *Interviewer signal:* Hard `max_steps` cap, real per-tool execution timeouts, argument-derived idempotency keys for side-effecting tools, and explicit `refusal`/`incomplete` termination.
 - [ ] **8. Why does polling a shared org balance fail under 8 concurrent workers?** *(See `../labs/06_concurrent_budget_reservation.py`)*
   *Interviewer signal:* Settlement latency creates a race window; use atomic pre-dispatch reservations `(worst_case_in + max_out) * max_attempts` with short-TTL lease expiry and post-call reconciliation.
+
+---
+
+*Extended write-ups and architecture diagrams: [OpenAI API Interview Guide](https://www.educatum.com/interview-questions/openai-api/).*
